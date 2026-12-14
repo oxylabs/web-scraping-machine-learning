@@ -12,6 +12,25 @@
 
 You can see the full guide on our [blog](https://oxylabs.io/blog/web-scraping-for-machine-learning?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877).
 
+- [What is web scraping for machine learning?](#what-is-web-scraping-for-machine-learning)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is web scraping for machine learning?
+
+Every model starts with a dataset, and public web pages are one of the few sources large and
+current enough to build one from. Web scraping for machine learning is simply that first step:
+collecting the raw observations, then reshaping them into the table a model can be trained on.
+
+The collection and the modelling are rarely the hard parts. What sits between them is: pages
+change shape, numbers arrive as strings with currency symbols, rows go missing, and a model trained
+on dirty input will happily learn the dirt. This tutorial walks the whole path on one example —
+scraping historical price data, cleaning it in pandas, visualising it, preparing features, and
+training a model that predicts the next value.
+
 ## Project requirements
 
 ```bash
@@ -222,3 +241,58 @@ plt.legend()
 ```
 
 ![](https://images.prismic.io/oxylabs-sm/NTE5ZGFkMDUtN2U4Ni00ZmZjLTkwNDEtNjYxYzZmY2NkZjhl_predictions.png?auto=compress,format&rect=0,0,889,370&w=889&h=370&fm=webp&dpr=2&q=50)
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Collecting a dataset | Historical stock pages fetched and turned into rows with Requests-HTML |
+| Cleaning | Types fixed, missing values handled and columns renamed in pandas |
+| Exploration | Matplotlib and Seaborn plots used to see the shape of the data before modelling |
+| Feature preparation | Scaling and the train/test split that keeps evaluation honest |
+| Training | A Keras model fitted on the prepared dataset |
+| Prediction | Model output compared against the held-back data |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How much data do I need before training a model?
+
+It depends far more on the problem than on a number. A simple regression over a clean, well-chosen feature set can work with hundreds of rows; a neural network with many parameters needs orders of magnitude more before it generalises. Start small, measure on held-back data, and collect more only when the error says you should.
+
+### Why clean the data before modelling?
+
+Because models cannot tell noise from signal. A price column stored as text, a date in two formats, or a handful of missing rows will each change what the model learns. The cleaning section above is short, but it is what makes the training section meaningful.
+
+### Can I scrape the data continuously to retrain the model?
+
+Yes, and for anything price- or demand-related you should — a model trained once drifts as the world moves. Schedule the collection step and keep each run's output, so retraining is a matter of pointing at a longer history. [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877) is built for that kind of repeated, unattended collection.
+
+### What libraries does this tutorial use?
+
+Requests-HTML and Beautiful Soup for collection, pandas and NumPy for the dataframe work, Matplotlib and Seaborn for the plots, and scikit-learn with TensorFlow and Keras for the model. Jupyter Notebook is recommended, since the plots then live beside the code.
+
+### Is the data I scrape fit to train on?
+
+Check two things before you rely on it: that the pages are public and that the values mean what you think they mean. A column that silently changes units or timezone partway through the history will teach the model something false, and that is far harder to spot later than at collection time.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877)
+- [Web scraping for machine learning](https://oxylabs.io/blog/web-scraping-for-machine-learning?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877) — the full write-up
+- [Python web scraping](https://oxylabs.io/blog/python-web-scraping?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877) and [Beautiful Soup parsing](https://github.com/oxylabs/beautiful-soup-parsing-tutorial)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-machine-learning&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
